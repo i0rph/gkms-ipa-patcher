@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>학마스 한글패치 패처</title>
-<meta name="description" content="순정 게임 IPA에 Localify 한글패치를 적용합니다. 패치한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.">
+<meta name="description" content="순정 게임 IPA에 한글패치를 적용합니다. 패치한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.">
 <meta name="theme-color" content="#f5f5f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f1b1a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ef6000'/%3E%3Cpath d='M7 9h9c0 6-3 11-9 14M22 7v18M22 15h5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -238,7 +238,7 @@
       <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.4"/><path d="M8 9.6h5.6c0 4-1.9 7-5.6 8.8M18 7.8v12.4M18 13.6h2.8"/></svg>
       학마스 한글패치 패처
     </h1>
-    <p class="lead">순정 게임 IPA에 Localify 한글패치를 적용합니다. 패치한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.</p>
+    <p class="lead">순정 게임 IPA에 한글패치를 적용합니다. 패치한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.</p>
 
     <section class="panel" aria-labelledby="gamehead">
       <h2 class="panel-head" id="gamehead"><svg class="star-l" aria-hidden="true"><use href="#star"/></svg>게임 IPA<svg class="star-r" aria-hidden="true"><use href="#stars"/></svg></h2>
@@ -348,7 +348,7 @@ function say(id, msg = "", cls = "") {
 function refresh() {
   $("fslopt").hidden = picked?.kind === "patched";
   $("drop").classList.toggle("chosen", !!picked);
-  if (picked?.kind === "game") say("status", result ? `순정 게임 ${picked.version}에 Localify ${result.localify} 한글패치를 적용했습니다.` : `순정 게임 ${picked.version}입니다. 한글패치 전체를 적용합니다.`, "ok");
+  if (picked?.kind === "game") say("status", result ? `순정 게임 ${picked.version}에 한글패치(${result.localify})를 적용했습니다.` : `순정 게임 ${picked.version}입니다. 한글패치 전체를 적용합니다.`, "ok");
   else if (picked) say("status", `이미 한글패치된 게임 ${picked.version}입니다. 자체 서명 앱용 수정만 넣습니다.`, "ok");
   $("run").disabled = !picked;
   $("run").setAttribute("aria-disabled", busy);

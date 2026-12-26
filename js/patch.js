@@ -27,7 +27,7 @@ function guessMode(rel, exeName) {
  */
 export async function inspect(file) {
   const entries = await parseZip(file);
-  if (findPack(entries)) throw new Error("게임이 아니라 Localify IPA입니다. 게임 IPA를 선택하세요.");
+  if (findPack(entries)) throw new Error("게임이 아니라 한글패치 앱입니다. 게임 IPA를 선택하세요.");
   const apps = new Set(entries.map(e => e.name.match(/^Payload\/([^/]+\.app)\//)?.[1]).filter(Boolean));
   if (apps.size !== 1) throw new Error(apps.size ? "앱이 여러 개 들어 있는 IPA입니다. 게임만 들어 있는 IPA를 선택하세요." : "앱이 들어 있지 않은 파일입니다. 게임 IPA를 선택하세요.");
   const [app] = apps, prefix = `Payload/${app}/`;
@@ -72,7 +72,7 @@ function preparePlugin(raw) {
     // blr xN 바로 뒤의 mov x0, #0 → 어댑터가 돌려준 결과를 그대로 쓰도록 nop으로
     if ((m.v.getUint32(o, true) & 0xfffffc1f) >>> 0 === 0xd63f0000 && m.v.getUint32(o + 4, true) === 0xd2800000) hits.push(o + 4);
   }
-  if (hits.length !== 1) throw new Error("이 Localify 버전의 플러그인 구조는 아직 지원하지 않습니다.");
+  if (hits.length !== 1) throw new Error("이 한글패치 버전의 플러그인 구조는 아직 지원하지 않습니다.");
   m.v.setUint32(hits[0], 0xd503201f, true);
   m.stripSignature();
   if (!m.loadLibrary("@loader_path/" + ADAPTER_NAME)) throw new Error("플러그인에 이미 어댑터가 연결되어 있습니다.");
@@ -106,7 +106,7 @@ export async function convert(file, { loadPack, fullScreenLive = false, log = ()
   if (full) {
     log("한글패치 파일 받는 중…");
     pack = await loadPack();
-    log(`Localify ${pack.version} (플러그인 ${pack.pluginVersion}) 적용`);
+    log(`한글패치 ${pack.version} (플러그인 ${pack.pluginVersion}) 적용`);
     replaced.set(UNITY, { data: await patchUnity(file, entry, pack, fullScreenLive, log), mode: MODE_EXEC, compress: true });
     replaced.set("Info.plist", { data: editedInfo(ipa.info), mode: MODE_FILE, compress: true });
     added.set("Frameworks/" + PLUGIN_NAME, { data: preparePlugin(pack.files["plugin.bin"]), mode: MODE_EXEC, compress: true });
