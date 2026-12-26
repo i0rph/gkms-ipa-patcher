@@ -197,6 +197,6 @@ export function resolveMethods(macho, metadata, targets) {
     }
   }
   const missing = targets.filter((_, i) => !result[i]);
-  if (missing.length) throw new Error(`아직 지원하지 않는 게임 버전입니다. 패처가 업데이트된 뒤 다시 시도하세요.\n찾지 못한 메서드 ${missing.length}개: ` + missing.map(t => `${t.class}.${t.method}(${t.parameters.join(", ")})`).join(" / "));
+  if (missing.length) throw new Error(`아직 지원하지 않는 게임 버전입니다. 이 페이지가 업데이트된 뒤 다시 시도하세요.\n찾지 못한 메서드 ${missing.length}개: ` + missing.map(t => `${t.class}.${t.method}(${t.parameters.join(", ")})`).join(" / "));
   return result;
 }
