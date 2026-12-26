@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>학마스 한글패치 변환기</title>
-<meta name="description" content="순정 게임 IPA에 Localify 한글패치를 적용합니다. 변환한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.">
+<title>학마스 한글패치 패처</title>
+<meta name="description" content="순정 게임 IPA에 Localify 한글패치를 적용합니다. 패치한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.">
 <meta name="theme-color" content="#f5f5f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f1b1a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ef6000'/%3E%3Cpath d='M7 9h9c0 6-3 11-9 14M22 7v18M22 15h5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -236,16 +236,16 @@
   <div class="col">
     <h1 class="title-pill">
       <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.4"/><path d="M8 9.6h5.6c0 4-1.9 7-5.6 8.8M18 7.8v12.4M18 13.6h2.8"/></svg>
-      학마스 한글패치 변환기
+      학마스 한글패치 패처
     </h1>
-    <p class="lead">순정 게임 IPA에 Localify 한글패치를 적용합니다. 변환한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.</p>
+    <p class="lead">순정 게임 IPA에 Localify 한글패치를 적용합니다. 패치한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.</p>
 
     <section class="panel" aria-labelledby="gamehead">
       <h2 class="panel-head" id="gamehead"><svg class="star-l" aria-hidden="true"><use href="#star"/></svg>게임 IPA<svg class="star-r" aria-hidden="true"><use href="#stars"/></svg></h2>
       <div class="panel-body">
         <input class="file-input" type="file" id="file" accept=".ipa,application/octet-stream">
         <label class="picker" id="drop" for="file">
-          <span class="item-main"><span class="item-title" id="gname">게임 IPA 선택</span><span class="item-sub" id="fname">암호화되지 않은 IPA만 변환할 수 있습니다.</span></span>
+          <span class="item-main"><span class="item-title" id="gname">게임 IPA 선택</span><span class="item-sub" id="fname">암호화되지 않은 IPA만 패치할 수 있습니다.</span></span>
           <span class="pill" id="gpill" aria-hidden="true">선택</span>
         </label>
         <p class="status" id="status" role="status"></p>
@@ -266,16 +266,16 @@
               <li><a href="https://decrypt.day/app/id6446659989" target="_blank" rel="noopener noreferrer">decrypt.day</a></li>
             </ul>
           </li>
-          <li>다운로드한 IPA를 위에서 선택해 변환하고, 완성된 IPA를 저장합니다.</li>
+          <li>다운로드한 IPA를 위에서 선택해 패치하고, 완성된 IPA를 저장합니다.</li>
           <li>LiveContainer에 설치하거나, Feather 같은 자체 서명 앱에서 서명해 설치합니다.</li>
         </ol>
         <ul class="notes">
           <li>게임 IPA는 서버로 올라가지 않고 이 브라우저 안에서만 처리됩니다.</li>
-          <li>다운로드 사이트는 이 변환기와 관계없는 외부 사이트입니다.</li>
-          <li>App Store에서 받은 IPA는 암호화돼 있어 변환할 수 없습니다.</li>
-          <li>GakumasPatcher로 이미 패치한 IPA는 LiveContainer에서 그대로 쓸 수 있습니다. 자체 서명 앱으로 설치할 때만 여기서 변환하세요.</li>
+          <li>다운로드 사이트는 이 패처와 관계없는 외부 사이트입니다.</li>
+          <li>App Store에서 받은 IPA는 암호화돼 있어 패치할 수 없습니다.</li>
+          <li>GakumasPatcher로 이미 패치한 IPA는 LiveContainer에서 그대로 쓸 수 있습니다. 자체 서명 앱으로 설치할 때만 여기서 한 번 더 패치하세요.</li>
           <li>게임을 처음 실행할 때 업데이트 확인 창이 떠야 정상입니다.</li>
-          <li>게임이 업데이트되면 새 IPA로 다시 변환하세요.</li>
+          <li>게임이 업데이트되면 새 IPA로 다시 패치하세요.</li>
         </ul>
       </div>
     </section>
@@ -290,7 +290,7 @@
       <button class="btn primary" id="run" type="button" disabled>
         <svg id="runicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h15.5L15 4M20 15.5H4.5L9 20"/></svg>
         <span class="spinner" id="runspin" aria-hidden="true" hidden></span>
-        <span id="runlabel">변환하기</span>
+        <span id="runlabel">패치하기</span>
       </button>
       <a class="btn primary" id="dl" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M6.5 10l5.5 5.5L17.5 10M4.5 20.5h15"/></svg>
@@ -356,7 +356,7 @@ function refresh() {
   $("dl").hidden = !result;
   $("runicon").toggleAttribute("hidden", busy);
   $("runspin").hidden = !busy;
-  $("runlabel").textContent = busy ? "변환 중" : "변환하기";
+  $("runlabel").textContent = busy ? "패치 중" : "패치하기";
   $("file").disabled = $("fsl").disabled = busy;
   // 버튼이 꺼져 있는 이유이기도 하다
   say("next", ...(notice ?? [picked ? "" : "게임 IPA를 선택하세요."]));
@@ -428,7 +428,7 @@ $("run").addEventListener("click", async () => {
   if (!picked || busy) return;
   const { file, kind } = picked, warnings = [];
   busy = true;
-  notice = ["변환을 시작합니다…"];
+  notice = ["패치를 시작합니다…"];
   logEl.textContent = "";
   refresh();
   try {
@@ -443,11 +443,11 @@ $("run").addEventListener("click", async () => {
     result = { url: URL.createObjectURL(blob), localify };
     $("dl").href = result.url;
     $("dl").download = name;
-    notice = [`변환했습니다.\n${name} (${(blob.size / 1048576).toFixed(1)} MB)`, "ok"];
+    notice = [`패치했습니다.\n${name} (${(blob.size / 1048576).toFixed(1)} MB)`, "ok"];
     const sec = (performance.now() - t0) / 1000;
     log(`완료 (${sec < 1 ? "1초 미만" : sec.toFixed(1) + "초"})`, "ok");
   } catch (err) {
-    notice = [`변환하지 못했습니다. ${brief(err)}`, "err"];
+    notice = [`패치하지 못했습니다. ${brief(err)}`, "err"];
     log("실패: " + err.message, "err");
   } finally {
     const focused = document.activeElement === $("run");

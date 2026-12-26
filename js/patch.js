@@ -56,11 +56,11 @@ export async function inspect(file) {
   };
 }
 
-/** 변환할 수 없는 IPA면 예외. 확장 기능(PlugIns)만 암호화가 남은 경우는 경고로 넘긴다. */
+/** 패치할 수 없는 IPA면 예외. 확장 기능(PlugIns)만 암호화가 남은 경우는 경고로 넘긴다. */
 export function assertConvertible({ kind, bundleId, encrypted }) {
   if (kind === "game" && bundleId !== BUNDLE_ID) throw new Error(`학원 아이돌마스터가 아닌 다른 앱입니다(${bundleId}). 게임 IPA를 선택하세요.`);
   if (encrypted.some(r => !r.startsWith("PlugIns/")))
-    throw new Error("App Store 암호화(FairPlay)가 걸려 있어 변환할 수 없습니다. 암호화되지 않은 IPA를 선택하세요.");
+    throw new Error("App Store 암호화(FairPlay)가 걸려 있어 패치할 수 없습니다. 암호화되지 않은 IPA를 선택하세요.");
 }
 
 /** 플러그인이 후킹 실패를 성공으로 덮어쓰지 않게 하고, 어댑터를 먼저 불러오게 한다. */
