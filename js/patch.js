@@ -27,7 +27,7 @@ function guessMode(rel, exeName) {
  */
 export async function inspect(file) {
   const entries = await parseZip(file);
-  if (findPack(entries)) throw new Error("게임이 아니라 한글패치 앱입니다. 게임 IPA를 선택하세요.");
+  if (findPack(entries)) throw new Error("게임이 아니라 한글패치 앱의 IPA입니다. 게임 IPA를 선택하세요.");
   const apps = new Set(entries.map(e => e.name.match(/^Payload\/([^/]+\.app)\//)?.[1]).filter(Boolean));
   if (apps.size !== 1) throw new Error(apps.size ? "앱이 여러 개 들어 있는 IPA입니다. 게임만 들어 있는 IPA를 선택하세요." : "앱이 들어 있지 않은 파일입니다. 게임 IPA를 선택하세요.");
   const [app] = apps, prefix = `Payload/${app}/`;
@@ -58,7 +58,7 @@ export async function inspect(file) {
 
 /** 패치할 수 없는 IPA면 예외. 확장 기능(PlugIns)만 암호화가 남은 경우는 경고로 넘긴다. */
 export function assertConvertible({ kind, bundleId, encrypted }) {
-  if (kind === "game" && bundleId !== BUNDLE_ID) throw new Error(`학원 아이돌마스터가 아닌 다른 앱입니다(${bundleId}). 게임 IPA를 선택하세요.`);
+  if (kind === "game" && bundleId !== BUNDLE_ID) throw new Error(`다른 앱의 IPA입니다(${bundleId}). 학원 아이돌마스터 IPA를 선택하세요.`);
   if (encrypted.some(r => !r.startsWith("PlugIns/")))
     throw new Error("App Store 암호화(FairPlay)가 걸려 있어 패치할 수 없습니다. 암호화되지 않은 IPA를 선택하세요.");
 }

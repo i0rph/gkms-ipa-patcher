@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>학마스 한글패치 패처</title>
-<meta name="description" content="순정 게임 IPA에 한글패치를 적용합니다. 패치한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.">
+<title>학원마스 한글 패처</title>
+<meta name="description" content="게임 IPA에 한글패치를 적용합니다. 완성된 IPA는 LiveContainer나 Feather 같은 서명 앱으로 설치할 수 있습니다.">
 <meta name="theme-color" content="#f5f5f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f1b1a" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ef6000'/%3E%3Cpath d='M7 9h9c0 6-3 11-9 14M22 7v18M22 15h5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="icons/icon.ico">
 <link rel="preload" href="fonts/NanumSquareRoundB.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/NanumSquareRoundEB.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -74,13 +74,12 @@
 
   /* 제목 알약: 화면 왼쪽 끝에서 이어져 나온다 */
   .title-pill {
-    display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 48px;
+    display: flex; align-items: center; width: fit-content; min-height: 48px;
     margin-inline-start: -100vw; padding: 6px 28px 6px 100vw;
     border: 2px solid var(--pill-line); border-radius: 0 999px 999px 0; background: var(--surface);
     box-shadow: 0 3px 8px rgb(var(--shadow) / 0.08);
     font-size: 1.3125rem; font-weight: 800; line-height: 1.25;
   }
-  .title-pill svg { width: 28px; height: 28px; color: var(--mark); }
   .lead { margin: 14px 2px 20px; color: var(--text-sub); font-size: 0.9375rem; text-wrap: pretty; }
 
   /* 주황 머리띠 패널 */
@@ -234,11 +233,8 @@
 
 <main>
   <div class="col">
-    <h1 class="title-pill">
-      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12.4"/><path d="M8 9.6h5.6c0 4-1.9 7-5.6 8.8M18 7.8v12.4M18 13.6h2.8"/></svg>
-      학마스 한글패치 패처
-    </h1>
-    <p class="lead">순정 게임 IPA에 한글패치를 적용합니다. 패치한 IPA는 LiveContainer나 자체 서명 앱(Feather 등)으로 설치할 수 있습니다.</p>
+    <h1 class="title-pill">학원마스 한글 패처</h1>
+    <p class="lead">게임 IPA에 한글패치를 적용합니다. 완성된 IPA는 LiveContainer나 Feather 같은 서명 앱으로 설치할 수 있습니다.</p>
 
     <section class="panel" aria-labelledby="gamehead">
       <h2 class="panel-head" id="gamehead"><svg class="star-l" aria-hidden="true"><use href="#star"/></svg>게임 IPA<svg class="star-r" aria-hidden="true"><use href="#stars"/></svg></h2>
@@ -250,7 +246,7 @@
         </label>
         <p class="status" id="status" role="status"></p>
         <label class="item option" id="fslopt">
-          <span class="item-main"><span class="item-title" id="fslname">라이브 전체 화면</span><span class="item-sub" id="fslsub">라이브를 기기 화면에 꽉 차게 표시합니다.</span></span>
+          <span class="item-main"><span class="item-title" id="fslname">라이브 전체 화면</span><span class="item-sub" id="fslsub">라이브를 화면에 꽉 차게 표시합니다.</span></span>
           <span class="toggle"><input type="checkbox" role="switch" id="fsl" aria-labelledby="fslname" aria-describedby="fslsub"><span class="track" aria-hidden="true"><span class="knob"></span></span></span>
         </label>
       </div>
@@ -266,16 +262,16 @@
               <li><a href="https://decrypt.day/app/id6446659989" target="_blank" rel="noopener noreferrer">decrypt.day</a></li>
             </ul>
           </li>
-          <li>다운로드한 IPA를 위에서 선택해 패치하고, 완성된 IPA를 저장합니다.</li>
-          <li>LiveContainer에 설치하거나, Feather 같은 자체 서명 앱에서 서명해 설치합니다.</li>
+          <li>받은 IPA를 위에서 선택해 패치한 다음, 완성된 IPA를 다운로드합니다.</li>
+          <li>LiveContainer에 설치하거나, Feather 같은 서명 앱으로 설치합니다.</li>
         </ol>
         <ul class="notes">
           <li>게임 IPA는 서버로 올라가지 않고 이 브라우저 안에서만 처리됩니다.</li>
-          <li>다운로드 사이트는 이 패처와 관계없는 외부 사이트입니다.</li>
+          <li>위 다운로드 사이트는 이 페이지와 관계없는 외부 사이트입니다.</li>
           <li>App Store에서 받은 IPA는 암호화돼 있어 패치할 수 없습니다.</li>
-          <li>GakumasPatcher로 이미 패치한 IPA는 LiveContainer에서 그대로 쓸 수 있습니다. 자체 서명 앱으로 설치할 때만 여기서 한 번 더 패치하세요.</li>
+          <li>GakumasPatcher로 만든 IPA는 LiveContainer에 그대로 설치할 수 있습니다. 서명 앱으로 설치할 때만 여기서 한 번 더 패치하세요.</li>
           <li>게임을 처음 실행할 때 업데이트 확인 창이 떠야 정상입니다.</li>
-          <li>게임이 업데이트되면 새 IPA로 다시 패치하세요.</li>
+          <li>게임이 업데이트되면 새 버전의 IPA를 받아 다시 패치하세요.</li>
         </ul>
       </div>
     </section>
@@ -330,7 +326,7 @@ function work(job, data = {}, onLog = () => {}) {
       else if ("error" in m) end(reject, new Error(m.error));
       else end(resolve, m.done);
     };
-    w.onerror = e => { e.preventDefault(); end(reject, new Error("처리 모듈을 불러오지 못했습니다. 최신 브라우저에서 웹 주소로 열어 주세요.")); };
+    w.onerror = e => { e.preventDefault(); end(reject, new Error("패치 기능을 불러오지 못했습니다. 새로고침해도 안 되면 최신 브라우저에서 다시 시도하세요.")); };
     w.postMessage({ job, ...data });
   });
 }
@@ -348,8 +344,8 @@ function say(id, msg = "", cls = "") {
 function refresh() {
   $("fslopt").hidden = picked?.kind === "patched";
   $("drop").classList.toggle("chosen", !!picked);
-  if (picked?.kind === "game") say("status", result ? `순정 게임 ${picked.version}에 한글패치(${result.localify})를 적용했습니다.` : `순정 게임 ${picked.version}입니다. 한글패치 전체를 적용합니다.`, "ok");
-  else if (picked) say("status", `이미 한글패치된 게임 ${picked.version}입니다. 자체 서명 앱용 수정만 넣습니다.`, "ok");
+  if (picked?.kind === "game") say("status", result ? `${picked.version} 버전에 한글패치(${result.localify})를 적용했습니다.` : `게임 ${picked.version} 버전입니다. 한글패치를 적용할 수 있습니다.`, "ok");
+  else if (picked) say("status", `이미 한글패치가 적용된 ${picked.version} 버전입니다. 서명 앱으로 설치할 때 필요한 수정만 ${result ? "넣었습니다" : "넣습니다"}.`, "ok");
   $("run").disabled = !picked;
   $("run").setAttribute("aria-disabled", busy);
   $("run").hidden = !!result;
@@ -420,7 +416,7 @@ $("logcopy").addEventListener("click", async () => {
     $("logcopylabel").textContent = $("logcopied").textContent = "복사됨";
   } catch {
     getSelection().selectAllChildren(logEl);
-    $("logcopied").textContent = "기록을 선택했습니다. 직접 복사하세요.";
+    $("logcopied").textContent = "자동으로 복사하지 못했습니다. 선택된 기록을 직접 복사하세요.";
   }
 });
 
@@ -428,7 +424,7 @@ $("run").addEventListener("click", async () => {
   if (!picked || busy) return;
   const { file, kind } = picked, warnings = [];
   busy = true;
-  notice = ["패치를 시작합니다…"];
+  notice = ["패치 준비 중…"];
   logEl.textContent = "";
   refresh();
   try {
@@ -443,7 +439,7 @@ $("run").addEventListener("click", async () => {
     result = { url: URL.createObjectURL(blob), localify };
     $("dl").href = result.url;
     $("dl").download = name;
-    notice = [`패치했습니다.\n${name} (${(blob.size / 1048576).toFixed(1)} MB)`, "ok"];
+    notice = [`패치를 완료했습니다.\n${name} (${(blob.size / 1048576).toFixed(1)} MB)`, "ok"];
     const sec = (performance.now() - t0) / 1000;
     log(`완료 (${sec < 1 ? "1초 미만" : sec.toFixed(1) + "초"})`, "ok");
   } catch (err) {
