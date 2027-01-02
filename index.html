@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>학원마스 IPA 한글패치</title>
-<meta name="description" content="게임 IPA에 한글패치를 적용합니다. 완성된 IPA는 LiveContainer에서 실행하거나, Feather 같은 서명 앱으로 설치할 수 있습니다.">
-<meta name="theme-color" content="#f5f5f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1f1b1a" media="(prefers-color-scheme: dark)">
+<meta name="description" content="게임 IPA에 한글패치를 적용합니다. 완성된 IPA는 LiveContainer에서 실행하거나, Feather나 Sideloadly 같은 서명 앱으로 설치할 수 있습니다.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211c1b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/icon.ico">
 <link rel="preload" href="fonts/NanumSquareRoundB.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/NanumSquareRoundEB.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,30 +15,32 @@
   @font-face { font-family: "NanumSquareRound"; src: url("fonts/NanumSquareRoundB.woff2") format("woff2"); font-weight: 700; font-display: swap; }
   @font-face { font-family: "NanumSquareRound"; src: url("fonts/NanumSquareRoundEB.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 
-  /* 색은 gakumas-launcher와 같은 계열. 흰 글자가 놓이는 구간만 대비 3:1(큰 글자)·4.5:1(작은 글자)이 되도록 진하게 잡았다. */
+  /* 색과 모양은 게임 안 팝업, 목록 칸, 로딩 화면에서 가져왔다. 흰 글자가 놓이는 구간만 대비 3:1 이상이 되도록 게임보다 진하게 잡았다. */
   :root {
     color-scheme: light;
-    --page: #f5f5f4; --pattern: #eeedeb; --surface: #ffffff; --raised-a: #ffffff; --raised-b: #f4f3f1;
-    --tile: #f5f4f1; --tile-on: #fff0c7; --line: #e6e4e2; --pill-line: #e7e4e1;
-    --text: #4f4b4b; --text-sub: #6f6a6a; --ok: #1f7a4d; --warn: #8a5200; --danger: #c92a2a; --focus: #3d3533;
-    --mark: #ff9a16; --step: #b84300;
-    --shadow: 70 50 40;
-    --ribbon: linear-gradient(90deg, #f06400, #f26a00 11.5rem, #ffa31f 80%, #ffc552);
-    --ribbon-wedge: linear-gradient(90deg, rgb(255 233 186 / 0.55), rgb(255 240 205 / 0.9));
-    --cta: linear-gradient(90deg, #e84a1c, #ef6000 calc(50% + 4.75rem), #ffad2a);
-    --on: linear-gradient(90deg, #f26a00 56%, #ff9f3a);
-    --off: #8c8681;
-    --chip: #6b6360;
+    --page: #ffffff; --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='432' height='432'%3E%3Cpath fill='none' stroke='%23f8f1e1' stroke-width='3' d='M108 0H216M324 0H432M0 108H432M0 216H108M216 216H324M0 324H432M0 108v108M0 324v108M108 0v432M216 0v432M324 0v432M0 54a54 54 0 1 0 108 0a54 54 0 1 0-108 0M324 270a54 54 0 1 0 108 0a54 54 0 1 0-108 0M50.1 124A3.9 3.9 0 0 1 57.9 124C63.2 144.9 71.1 152.8 92 158.1A3.9 3.9 0 0 1 92 165.9C71.1 171.2 63.2 179.1 57.9 200A3.9 3.9 0 0 1 50.1 200C44.8 179.1 36.9 171.2 16 165.9A3.9 3.9 0 0 1 16 158.1C36.9 152.8 44.8 144.9 50.1 124zM374.1 340A3.9 3.9 0 0 1 381.9 340C387.2 360.9 395.1 368.8 416 374.1A3.9 3.9 0 0 1 416 381.9C395.1 387.2 387.2 395.1 381.9 416A3.9 3.9 0 0 1 374.1 416C368.8 395.1 360.9 387.2 340 381.9A3.9 3.9 0 0 1 340 374.1C360.9 368.8 368.8 360.9 374.1 340zM216 108a108 108 0 0 1 216 0M360 108V6.2M396 108V27.5M0 324a108 108 0 0 1 216 0M36 324V243.5M72 324V222.2M108 108l108 108M324 108l108 108M432 108l-108 108M0 324l108 108M108 324l-108 108M324 324l-108 108M432 108v108M432 324v108M108 432h108M324 432h108'/%3E%3C/svg%3E");
+    --surface: #ffffff; --raised: linear-gradient(#ffffff 55%, #f6f7f7); --raised-line: #dbe5e8;
+    --tile: #f7f6f5; --tile-on: #fdedc8; --line: #e4e0de; --rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b9b2ae' d='M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z'/%3E%3C/svg%3E"); --rule-line: #c9c3c0;
+    --text: #423f3e; --text-sub: #6b6664; --ok: #1f7a4d; --warn: #8a5200; --danger: #c92a2a; --focus: #3d3533;
+    --mark: #f08a2c; --step: #b84a00; --tag: #d3286a;
+    --shadow: 90 60 50;
+    --plate: linear-gradient(90deg, #e8700a, #e8730f 8.5rem, #f3a640 68%, #f6c96a);
+    --plate-wedge: rgb(255 244 214 / 0.5); --burst: #f3ae3f;
+    --cta: linear-gradient(100deg, #ea5a3a, #e86c10 70%, #ef8a24); --cta-line: #f6ad6a;
+    --on: #e8700a; --off: #8c8681;
+    --chip: rgb(66 58 55 / 0.86);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --page: #1f1b1a; --pattern: #26211f; --surface: #2b2624; --raised-a: #4a423e; --raised-b: #403835;
-      --tile: #373030; --tile-on: #4a3a1c; --line: #453d3a; --pill-line: #453c38;
-      --text: #f1ebe6; --text-sub: #bdb4ae; --ok: #8fd6a4; --warn: #f0c070; --danger: #ff9a90; --focus: #ffe2b8;
-      --step: #ffad5c;
+      --page: #211c1b; --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='432' height='432'%3E%3Cpath fill='none' stroke='%232f2826' stroke-width='3' d='M108 0H216M324 0H432M0 108H432M0 216H108M216 216H324M0 324H432M0 108v108M0 324v108M108 0v432M216 0v432M324 0v432M0 54a54 54 0 1 0 108 0a54 54 0 1 0-108 0M324 270a54 54 0 1 0 108 0a54 54 0 1 0-108 0M50.1 124A3.9 3.9 0 0 1 57.9 124C63.2 144.9 71.1 152.8 92 158.1A3.9 3.9 0 0 1 92 165.9C71.1 171.2 63.2 179.1 57.9 200A3.9 3.9 0 0 1 50.1 200C44.8 179.1 36.9 171.2 16 165.9A3.9 3.9 0 0 1 16 158.1C36.9 152.8 44.8 144.9 50.1 124zM374.1 340A3.9 3.9 0 0 1 381.9 340C387.2 360.9 395.1 368.8 416 374.1A3.9 3.9 0 0 1 416 381.9C395.1 387.2 387.2 395.1 381.9 416A3.9 3.9 0 0 1 374.1 416C368.8 395.1 360.9 387.2 340 381.9A3.9 3.9 0 0 1 340 374.1C360.9 368.8 368.8 360.9 374.1 340zM216 108a108 108 0 0 1 216 0M360 108V6.2M396 108V27.5M0 324a108 108 0 0 1 216 0M36 324V243.5M72 324V222.2M108 108l108 108M324 108l108 108M432 108l-108 108M0 324l108 108M108 324l-108 108M324 324l-108 108M432 108v108M432 324v108M108 432h108M324 432h108'/%3E%3C/svg%3E");
+      --surface: #2f2927; --raised: linear-gradient(#4d4541, #443c39); --raised-line: #5d5450;
+      --tile: #3a3331; --tile-on: #54421f; --line: #4a423f; --rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%238d837d' d='M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z'/%3E%3C/svg%3E"); --rule-line: #665c57;
+      --text: #f1ebe6; --text-sub: #bfb6b0; --ok: #8fd6a4; --warn: #f0c070; --danger: #ff9a90; --focus: #ffe2b8;
+      --step: #ffad5c; --tag: #c42a63;
       --shadow: 0 0 0;
-      --ribbon-wedge: linear-gradient(90deg, rgb(255 233 186 / 0.35), rgb(255 240 205 / 0.65));
+      --plate-wedge: rgb(255 244 214 / 0.4); --burst: #e58f1f;
+      --chip: rgb(92 82 77 / 0.92);
     }
   }
 
@@ -48,18 +50,12 @@
     display: flex; flex-direction: column; min-height: 100%; margin: 0; color: var(--text);
     font: 700 1rem/1.55 "NanumSquareRound", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     word-break: keep-all; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent;
-    background-color: var(--page);
-    /* 게임 메뉴 배경의 옅은 원과 사선 */
-    background-image:
-      radial-gradient(circle at 18% 22%, var(--pattern) 0 92px, transparent 93px),
-      radial-gradient(circle at 92% 58%, var(--pattern) 0 120px, transparent 121px),
-      linear-gradient(45deg, transparent 46%, var(--pattern) 46% 54%, transparent 54%);
-    background-size: 100% 100%, 100% 100%, 220px 220px;
-    background-attachment: fixed;
+    /* 게임 메뉴 화면의 배경 무늬. 게임 화면에서 치수를 재어 그렸고, 휴대폰에서 게임과 같은 크기로 보인다 */
+    background: var(--page) var(--pattern) 50% 0 / 432px;
   }
   [hidden] { display: none !important; }
   svg { display: block; flex: none; }
-  h1, h2, p, ol, ul { margin: 0; }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
   button, a { font: inherit; }
   ::selection { background: #ffdc96; color: #3d3533; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -70,46 +66,55 @@
   main .file-input { scroll-margin-block-end: 16rem; }
 
   .col { width: 100%; max-width: 600px; margin-inline: auto; padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right)); }
-  main { flex: 1; padding-block: max(16px, env(safe-area-inset-top)) 8px; overflow-x: clip; }
+  main { flex: 1; padding-block: 24px 8px; }
 
-  /* 제목 알약: 화면 왼쪽 끝에서 이어져 나온다 */
+  .top { padding-block: max(20px, env(safe-area-inset-top)) 0; overflow-x: clip; }
+  /* 화면 제목: 게임 메뉴처럼 왼쪽은 각지고 오른쪽은 둥근 흰 판이 화면 왼쪽 끝에서 이어져 나온다 */
   .title-pill {
     display: flex; align-items: center; width: fit-content; min-height: 48px;
     margin-inline-start: -100vw; padding: 6px 28px 6px 100vw;
-    border: 2px solid var(--pill-line); border-radius: 0 999px 999px 0; background: var(--surface);
-    box-shadow: 0 3px 8px rgb(var(--shadow) / 0.08);
+    border: 2px solid var(--line); border-radius: 0 999px 999px 0; background: var(--surface);
     font-size: 1.3125rem; font-weight: 800; line-height: 1.25;
   }
-  .lead { margin: 14px 2px 20px; color: var(--text-sub); font-size: 0.9375rem; text-wrap: pretty; }
+  .lead { margin: 14px 2px 0; font-size: 0.9375rem; text-wrap: pretty; }
 
-  /* 주황 머리띠 패널 */
-  .panel { margin-block-end: 22px; }
+  /* 게임 팝업 모양의 패널: 황금색 머리판과 흰 본문이 살짝 떨어져 있고, 왼쪽 홈에 별이 끼어 있다 */
+  .panel { position: relative; margin-block-end: 28px; }
+  .panel::before { content: ""; position: absolute; inset: 15px auto auto -7px; z-index: 1; width: 14px; height: 14px; background: var(--mark); mask: var(--rule) center / contain no-repeat; -webkit-mask: var(--rule) center / contain no-repeat; }
   .panel-head {
-    position: relative; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 36% 6px 14px;
-    overflow: hidden; border-radius: 0 24px 0 0; background: var(--ribbon); color: #fff;
-    font-size: 1.3125rem; font-weight: 800; line-height: 1.25;
+    position: relative; display: flex; align-items: center; min-height: 44px; padding: 6px 30% 6px 24px;
+    overflow: hidden; border-radius: 3px 22px 3px 3px; background: var(--plate); color: #fff;
+    mask: radial-gradient(circle at 0 22px, transparent 11px, #000 11.5px); -webkit-mask: radial-gradient(circle at 0 22px, transparent 11px, #000 11.5px);
+    font-size: 1.25rem; font-weight: 800; line-height: 1.25;
   }
   .panel-head::after {
-    content: ""; position: absolute; inset: 0 0 0 auto; width: 34%;
-    background: var(--ribbon-wedge); clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
+    content: ""; position: absolute; inset: 0 0 0 auto; width: 28%;
+    background: var(--plate-wedge); clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%);
   }
-  .star-l { width: 15px; height: 15px; }
-  .star-r { position: absolute; inset: 8px 14px auto auto; z-index: 1; width: 30px; height: 30px; }
-  .panel-body { padding: 18px; border-radius: 0 0 0 28px; background: var(--surface); box-shadow: 0 4px 14px rgb(var(--shadow) / 0.07); }
+  .burst { position: absolute; inset: 8px 16px auto auto; z-index: 1; width: 28px; height: 28px; color: var(--burst); }
+  .panel-body { margin-block-start: 4px; padding: 18px; border-radius: 3px 3px 3px 26px; background: var(--surface); box-shadow: 0 -4px var(--page), 0 4px 14px rgb(var(--shadow) / 0.1); }
+
+  /* 소제목: 끝에 별이 달린 가는 줄 */
+  .sub { display: flex; align-items: center; gap: 10px; margin-block: 22px 10px; color: var(--text-sub); font-size: 1.0625rem; font-weight: 800; line-height: 1.35; }
+  .sub::after { content: ""; flex: 1; min-width: 24px; height: 11px; background: var(--rule) right center / 11px no-repeat, linear-gradient(var(--rule-line), var(--rule-line)) left center / calc(100% - 15px) 1px no-repeat; }
+  .panel-body > .sub:first-child { margin-block-start: 0; }
 
   .item { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
   .item-main { flex: 1; min-width: 0; }
   .item-title { display: block; font-size: 1.0625rem; font-weight: 800; line-height: 1.35; }
   .item-sub { display: block; margin-block-start: 4px; color: var(--text-sub); font-size: 0.875rem; line-height: 1.5; text-wrap: balance; }
-  .option { margin-block-start: 18px; padding-block-start: 14px; border-block-start: 2px solid var(--line); cursor: pointer; }
+  .option { margin-block-start: 10px; min-height: 76px; padding: 12px 16px; border-radius: 3px 16px; background: var(--tile); cursor: pointer; }
+  .option:has(input:checked) { background: var(--tile-on); }
 
-  /* 파일 선택 타일 */
+  /* 파일 선택 칸: 게임의 아이템 목록처럼 고르면 노란색이 된다 */
   .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .picker {
-    display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; cursor: pointer;
-    border: 2px solid transparent; border-radius: 0 16px 0 0; background: var(--tile); transition: background-color 0.15s ease-out;
+    display: flex; align-items: center; gap: 14px; min-height: 80px; padding: 10px 14px; cursor: pointer;
+    border: 2px solid transparent; border-radius: 3px 16px; background: var(--tile);
   }
   .picker.chosen { background: var(--tile-on); }
+  .thumb { flex: none; width: 56px; height: 56px; border-radius: 13px; }
+  .picker:not(.chosen) .thumb { filter: grayscale(1); opacity: 0.45; }
   .picker.over { border-color: var(--mark); background: var(--tile-on); }
   .picker.over * { pointer-events: none; }
   .file-input:focus-visible + .picker { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -119,11 +124,13 @@
   /* 흰 알약 버튼 */
   .pill {
     display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; flex: none;
-    border: 1px solid transparent; border-radius: 999px; background: linear-gradient(var(--raised-a), var(--raised-b)) border-box; color: var(--text);
-    box-shadow: 0 2px 6px rgb(var(--shadow) / 0.18); font-size: 0.9375rem; font-weight: 800; white-space: nowrap; cursor: pointer;
+    border: 2px solid; border-color: transparent transparent var(--raised-line); border-radius: 999px; background: var(--raised) border-box; color: var(--text);
+    box-shadow: 0 2px 5px rgb(var(--shadow) / 0.2); font-size: 0.9375rem; font-weight: 800; white-space: nowrap; cursor: pointer;
     transition: scale 0.15s ease-out;
   }
   .pill:disabled { opacity: 0.5; cursor: default; }
+  /* 아직 IPA를 고르지 않았으면 '선택'이 지금 누를 버튼이다 */
+  .picker:not(.chosen) .pill { border-color: var(--cta-line); background: var(--cta) border-box; color: #fff; font-size: 1.1875rem; }
 
   /* ON/OFF 스위치 */
   .toggle { position: relative; flex: none; width: 5.5rem; height: 2.375rem; }
@@ -139,7 +146,7 @@
   input:disabled + .track { opacity: 0.6; }
 
   /* 결과 안내: 색과 함께 아이콘으로도 구분 */
-  .status { display: flex; gap: 8px; font-size: 0.9375rem; line-height: 1.5; }
+  .status { display: flex; gap: 8px; font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
   .status:not(:empty) { margin-block-start: 12px; }
   .status::before {
     flex: none; width: 18px; height: 18px; margin-block-start: 0.16em; background: currentColor;
@@ -156,31 +163,39 @@
   .steps li::marker { color: var(--step); font-weight: 800; }
   .links { margin: 4px 0 0; padding: 0; list-style: none; }
   .links li + li { margin-block-start: 0; }
-  .links a { display: inline-block; padding-block: 4px; color: var(--step); text-underline-offset: 0.2em; }
-  .notes { margin-block-start: 16px; padding: 14px 0 0 1.1em; border-block-start: 2px solid var(--line); color: var(--text-sub); font-size: 0.875rem; }
+  .panel a { color: var(--step); text-underline-offset: 0.2em; }
+  .links a { display: inline-block; padding-block: 4px; }
+  .tag { display: inline-block; padding: 1px 9px; border-radius: 999px; background: var(--tag); color: #fff; font-size: 0.8125rem; font-weight: 800; line-height: 1.5; }
+  .ways { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; }
+  .steps .ways { margin-block-start: 8px; }
+  .ways dt { color: var(--step); font-weight: 800; }
+  .ways dd { text-wrap: pretty; }
+  .notes { padding-inline-start: 1.1em; color: var(--text-sub); font-size: 0.875rem; }
   .notes li + li { margin-block-start: 6px; }
+  .notes ::marker { color: var(--rule-line); }
 
   /* 아래쪽 고정 영역: 진행 상황과 큰 버튼 */
-  .bottom { position: sticky; inset-block-end: 0; z-index: 2; padding-block: 34px max(18px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--page) 24px); pointer-events: none; }
+  .bottom { position: sticky; inset-block-end: 0; z-index: 2; padding-block: 26px max(18px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--page) 18px); pointer-events: none; }
   .bottom .col > * { pointer-events: auto; }
   .next { min-height: 1.5em; margin: 0 6px 12px; color: var(--text-sub); font-size: 0.875rem; line-height: 1.5; text-align: center; text-wrap: balance; white-space: pre-line; }
   .next.err { color: var(--danger); } .next.ok { color: var(--ok); }
   .bottom-row { display: flex; align-items: center; gap: 14px; }
   .round {
-    display: grid; place-items: center; flex: none; width: 58px; height: 58px; padding: 0; cursor: pointer;
-    border: 2px solid rgb(255 255 255 / 0.75); border-radius: 50%; background: var(--chip); color: #fff;
-    box-shadow: 0 4px 10px rgb(0 0 0 / 0.15); transition: scale 0.15s ease-out;
+    display: grid; place-content: center; justify-items: center; flex: none; width: 60px; height: 60px; padding: 0; cursor: pointer; font-size: 0.75rem; font-weight: 800; line-height: 1.2;
+    border: 1px solid transparent; border-radius: 50%; background: var(--chip) border-box; color: #fff;
+    transition: scale 0.15s ease-out;
   }
-  .round svg { width: 26px; height: 26px; }
+  .round svg { width: 22px; height: 22px; }
   .btn {
-    display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1; min-width: 0; min-height: 60px; padding: 8px 24px;
-    border: 1px solid transparent; border-radius: 999px; cursor: pointer; text-decoration: none;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; flex: 1; min-width: 0; min-height: 60px; padding: 8px 22px;
+    border: 2px solid transparent; border-radius: 999px; cursor: pointer; text-decoration: none;
     font-size: 1.25rem; font-weight: 800; line-height: 1.25; transition: scale 0.15s ease-out;
   }
-  .btn svg { width: 24px; height: 24px; }
-  .btn.primary { background: var(--cta) border-box; color: #fff; box-shadow: 0 6px 14px rgb(255 104 40 / 0.3); }
-  .btn.secondary { background: linear-gradient(var(--raised-a), var(--raised-b)) border-box; color: var(--text); box-shadow: 0 6px 14px rgb(var(--shadow) / 0.2); }
-  .btn.primary:disabled { background: var(--line); color: var(--text-sub); box-shadow: none; cursor: default; }
+  .btn svg { width: 26px; height: 26px; }
+  .btn > :last-child:not(:first-child) { grid-column: 2; }
+  .btn.primary { border-color: var(--cta-line); background: var(--cta) border-box; color: #fff; box-shadow: 0 4px 10px rgb(var(--shadow) / 0.22); }
+  .btn.secondary { border-color: transparent transparent var(--raised-line); background: var(--raised) border-box; color: var(--text); }
+  .btn.primary:disabled { border-color: transparent; background: var(--line) border-box; color: var(--text-sub); box-shadow: none; cursor: default; }
   .btn[aria-disabled="true"] { cursor: default; }
   .spinner { width: 22px; height: 22px; margin: 1px; border: 3px solid rgb(255 255 255 / 0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
   @keyframes spin { to { rotate: 1turn; } }
@@ -192,14 +207,18 @@
   dialog { width: min(100% - 36px, 520px); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible; opacity: 0; transition: opacity 0.15s ease-out, scale 0.15s ease-out, display 0.15s allow-discrete, overlay 0.15s allow-discrete; }
   dialog[open] { opacity: 1; transition-duration: 0.25s; }
   @starting-style { dialog[open] { opacity: 0; } }
-  dialog::backdrop { background: rgb(50 38 34 / 0.5); }
+  dialog::backdrop { background: rgb(50 38 34 / 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  dialog { --gap: #8f8581; }
+  @media (prefers-color-scheme: dark) { dialog { --gap: #171312; } }
   dialog .panel { margin: 0; }
-  dialog .panel-body { padding-block-end: 50px; }
+  dialog .panel-body { padding-block-end: 52px; box-shadow: none; }
   #log {
-    height: min(300px, 45dvh); margin: 0; padding: 12px 14px; overflow-y: auto; overscroll-behavior: contain; border-radius: 0 14px 0 0; background: var(--tile);
+    height: min(300px, 45dvh); margin: 0; padding: 12px 14px; overflow-y: auto; overscroll-behavior: contain; border-radius: 3px 14px; background: var(--tile);
     color: var(--text); font: 700 0.8125rem/1.6 "NanumSquareRound", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; white-space: pre-wrap;
   }
-  .modal-buttons { display: flex; gap: 14px; margin-block-start: -30px; padding-inline: 14px; }
+  .modal-buttons { position: relative; display: flex; gap: 18px; margin-block-start: -34px; padding-inline: 20px; }
+  /* 게임 팝업처럼 버튼이 본문을 파내고 걸쳐 있다 */
+  .modal-buttons .btn { box-shadow: 0 0 0 5px var(--gap); }
 
   @media (hover: hover) {
     .picker:hover { background: var(--tile-on); }
@@ -208,7 +227,7 @@
     .btn:not(:disabled, [aria-disabled="true"]):hover { filter: brightness(1.05); }
   }
   /* 넓은 화면에서는 제목 알약을 본문 너비에 맞춘다 */
-  @media (min-width: 700px) { .title-pill { margin-inline-start: 0; padding-inline-start: 16px; border-radius: 999px; } }
+  @media (min-width: 700px) { .title-pill { margin-inline-start: 0; padding-inline-start: 20px; } }
   @media (prefers-reduced-motion: no-preference) {
     .knob { transition: translate 0.25s cubic-bezier(0.2, 0, 0, 1); }
     dialog { scale: 0.99; }
@@ -217,61 +236,105 @@
   }
   /* 가로로 눕힌 휴대폰이나 크게 확대한 화면에서는 아래 영역이 내용을 가리지 않게 한다 */
   @media (max-height: 480px) { .bottom { position: static; } main :is(input, button, a), main .file-input { scroll-margin-block-end: 1rem; } }
+  @media (max-width: 479px) {
+    .ways { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .ways dt + dd { margin-block-end: 8px; }
+    .ways dd:last-child { margin-block-end: 0; }
+  }
   @media (max-width: 359px) {
-    .picker { flex-wrap: wrap; }
-    .picker .item-main { flex-basis: 100%; }
+    .picker { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; }
+    .picker .pill { grid-column: 2; justify-self: start; }
+    .thumb { width: 48px; height: 48px; }
     .btn { padding-inline: 14px; font-size: 1.1875rem; }
   }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></symbol>
-  <symbol id="stars" viewBox="0 0 32 32"><path fill="#ffb92e" d="M13 2c.8 6.2 3.8 9.2 10 10-6.2.8-9.2 3.8-10 10-.8-6.2-3.8-9.2-10-10 6.2-.8 9.2-3.8 10-10z"/><path fill="#fff" opacity=".9" d="M25 18c.4 3.2 1.8 4.6 5 5-3.2.4-4.6 1.8-5 5-.4-3.2-1.8-4.6-5-5 3.2-.4 4.6-1.8 5-5z"/></symbol>
+  <symbol id="burst" viewBox="0 0 32 32"><path fill="currentColor" d="M16 9c.7 4.3 2.7 6.3 7 7-4.3.7-6.3 2.7-7 7-.7-4.3-2.7-6.3-7-7 4.3-.7 6.3-2.7 7-7z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 3l6 6M29 3l-6 6M3 29l6-6M29 29l-6-6"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></symbol>
 </svg>
 
-<main>
+<header class="top">
   <div class="col">
     <h1 class="title-pill">학원마스 IPA 한글패치</h1>
-    <p class="lead">게임 IPA에 한글패치를 적용합니다. 완성된 IPA는 LiveContainer에서 실행하거나, Feather 같은 서명 앱으로 설치할 수 있습니다.</p>
+    <p class="lead">게임 IPA에 한글패치를 적용합니다. 완성된 IPA는 LiveContainer에서 실행하거나, Feather나 Sideloadly 같은 서명 앱으로 설치할 수 있습니다.</p>
+  </div>
+</header>
 
+<main>
+  <div class="col">
     <section class="panel" aria-labelledby="gamehead">
-      <h2 class="panel-head" id="gamehead"><svg class="star-l" aria-hidden="true"><use href="#star"/></svg>게임 IPA<svg class="star-r" aria-hidden="true"><use href="#stars"/></svg></h2>
+      <h2 class="panel-head" id="gamehead">게임 IPA<svg class="burst" aria-hidden="true"><use href="#burst"/></svg></h2>
       <div class="panel-body">
         <input class="file-input" type="file" id="file" accept=".ipa,application/octet-stream">
         <label class="picker" id="drop" for="file">
-          <span class="item-main"><span class="item-title" id="gname">게임 IPA 선택</span><span class="item-sub" id="fname">암호화되지 않은 IPA만 패치할 수 있습니다.</span></span>
+          <img class="thumb" src="icons/icon.ico" width="56" height="56" alt="">
+          <span class="item-main"><span class="item-title" id="gname">게임 IPA 선택</span><span class="item-sub" id="fname">암호화되지 않은 IPA가 필요합니다.</span></span>
           <span class="pill" id="gpill" aria-hidden="true">선택</span>
         </label>
         <p class="status" id="status" role="status"></p>
-        <label class="item option" id="fslopt">
-          <span class="item-main"><span class="item-title" id="fslname">라이브 전체 화면</span><span class="item-sub" id="fslsub">라이브를 화면에 꽉 차게 표시합니다.</span></span>
-          <span class="toggle"><input type="checkbox" role="switch" id="fsl" aria-labelledby="fslname" aria-describedby="fslsub"><span class="track" aria-hidden="true"><span class="knob"></span></span></span>
+        <label class="item option">
+          <span class="item-main"><span class="item-title" id="exname">추가 기능 넣기</span><span class="item-sub" id="exsub">프레임 레이트, 자유 카메라 같은 설정을 게임에 추가합니다. Mac에서는 꼭 켜세요. 끄면 드물게 게임이 실행 직후 꺼질 수 있습니다.</span></span>
+          <span class="toggle"><input type="checkbox" role="switch" id="extras" checked autocomplete="off" aria-labelledby="exname" aria-describedby="exsub"><span class="track" aria-hidden="true"><span class="knob"></span></span></span>
         </label>
       </div>
     </section>
 
     <section class="panel" aria-labelledby="helphead">
-      <h2 class="panel-head" id="helphead"><svg class="star-l" aria-hidden="true"><use href="#star"/></svg>사용 방법<svg class="star-r" aria-hidden="true"><use href="#stars"/></svg></h2>
+      <h2 class="panel-head" id="helphead">사용 방법<svg class="burst" aria-hidden="true"><use href="#burst"/></svg></h2>
       <div class="panel-body">
         <ol class="steps">
           <li>아래 사이트에서 암호화되지 않은 게임 IPA를 다운로드합니다.
             <ul class="links">
-              <li><a href="https://armconverter.com/store/jp/app/-/id6446659989?bundleId=jp.co.bandainamcoent.BNEI0421" target="_blank" rel="noopener noreferrer">ARM Converter</a> (로그인 필요)</li>
+              <li><a href="https://armconverter.com/store/jp/app/-/id6446659989?bundleId=jp.co.bandainamcoent.BNEI0421" target="_blank" rel="noopener noreferrer">ARM Converter</a> <span class="tag">로그인 필요</span></li>
               <li><a href="https://decrypt.day/app/id6446659989" target="_blank" rel="noopener noreferrer">decrypt.day</a></li>
             </ul>
           </li>
-          <li>받은 IPA를 위에서 선택해 패치한 다음, 완성된 IPA를 다운로드합니다.</li>
-          <li>LiveContainer에 추가해 실행하거나, Feather 같은 서명 앱으로 설치합니다.</li>
+          <li>다운로드한 IPA를 위에서 선택하고 ‘패치하기’를 누릅니다. 완성되면 ‘IPA&nbsp;다운로드’를 누릅니다.</li>
+          <li>기기에 맞는 방법으로 설치합니다.
+            <dl class="ways">
+              <dt>iPhone·iPad</dt><dd>LiveContainer에 추가해 실행하거나, Feather나 Sideloadly로 설치합니다.</dd>
+              <dt>Mac</dt><dd>‘추가 기능 넣기’를 켜고 패치한 IPA를 Sideloadly로 설치합니다. Apple&nbsp;Silicon(M1&nbsp;이상) Mac에서만 됩니다.</dd>
+            </dl>
+          </li>
+          <li>게임을 켭니다. 번역 업데이트 창이 뜨면 ‘업데이트’(Update)&NoBreak;를 누릅니다.</li>
         </ol>
+        <h3 class="sub">참고</h3>
         <ul class="notes">
-          <li>게임 IPA는 서버로 올라가지 않고 이 브라우저 안에서만 처리됩니다.</li>
+          <li>비공식 패치이므로 계정이 제재될 수 있습니다.</li>
+          <li>선택한 IPA는 서버에 업로드되지 않고 이 브라우저 안에서만 처리됩니다.</li>
           <li>위 다운로드 사이트는 이 페이지와 관계없는 외부 사이트입니다.</li>
-          <li>App Store에서 받은 IPA는 암호화돼 있어 패치할 수 없습니다.</li>
-          <li>GakumasPatcher로 만든 IPA는 LiveContainer에서 그대로 실행할 수 있습니다. 서명 앱으로 설치할 때만 여기서 한 번 더 패치하세요.</li>
-          <li>게임을 처음 실행할 때 업데이트 확인 창이 떠야 정상입니다.</li>
-          <li>게임이 업데이트되면 새 버전의 IPA를 받아 다시 패치하세요.</li>
+          <li>게임이 업데이트되면 새 버전 IPA를 다운로드해 다시 패치하세요.</li>
+          <li>GakumasPatcher로 만든 IPA는 서명 앱으로 설치할 때만 여기서 한 번 더 패치하세요. 추가 설정은 일부 항목만 쓸 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sethead">
+      <h2 class="panel-head" id="sethead">추가 설정<svg class="burst" aria-hidden="true"><use href="#burst"/></svg></h2>
+      <div class="panel-body">
+        <p>‘추가 기능 넣기’를 켜고 패치하면 게임 안에서 아래 항목을 설정할 수 있습니다. 처음에는 한글패치 항목만 켜져 있습니다.</p>
+        <h3 class="sub">설정 항목</h3>
+        <dl class="ways">
+          <dt>화면</dt><dd>프레임&nbsp;레이트(최대&nbsp;120fps), 화질, 3D&nbsp;해상도, 화면&nbsp;효과, 반사&nbsp;품질, 모델&nbsp;품질, 화면&nbsp;방향(iPhone·iPad)</dd>
+          <dt>라이브</dt><dd>라이브&nbsp;전체&nbsp;화면, 잠긴&nbsp;라이브&nbsp;보기, 자유&nbsp;카메라, 자동&nbsp;촬영&nbsp;최대&nbsp;매수</dd>
+          <dt>의상·카드</dt><dd>미보유&nbsp;의상&nbsp;보기, 카드&nbsp;보유&nbsp;상태&nbsp;표시</dd>
+          <dt>프로듀스</dt><dd>SP&nbsp;레슨&nbsp;미리&nbsp;보기, 배경&nbsp;음악&nbsp;선택</dd>
+          <dt>한글패치</dt><dd>마스터DB&nbsp;번역, 자동&nbsp;업데이트&nbsp;확인, 번역&nbsp;데이터&nbsp;주소</dd>
+          <dt>번역 작업</dt><dd>텍스트&nbsp;후킹&nbsp;테스트, 텍스트&nbsp;내보내기</dd>
+        </dl>
+        <h3 class="sub">여는 방법</h3>
+        <dl class="ways">
+          <dt>iPhone·iPad</dt><dd>게임 중에 볼륨 버튼 두 개를 동시에 누릅니다. 닫을 때도 같습니다. 볼륨이 최대나 0일 때 안 열리면 한 번 더 누르세요.</dd>
+          <dt>Mac</dt><dd>화면 맨 위 메뉴 막대에서 ‘학원마스’를 누르고 ‘설정…’을 선택합니다.</dd>
+        </dl>
+        <h3 class="sub">참고</h3>
+        <ul class="notes">
+          <li>한글패치 항목은 게임을 다시 시작하면 적용됩니다. 번역 데이터 주소에는 GitHub 저장소나 ZIP 파일의 주소를 넣으세요.</li>
+          <li>‘텍스트 내보내기’로 만든 파일에는 플레이어 이름이 들어갈 수 있습니다. 공유하기 전에 확인하세요.</li>
+          <li>버그는 <a href="https://github.com/i0rph/gkms-ipa-patcher/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>에 게임 로그를 첨부해 제보해 주세요. iPhone·iPad는 게임 안 추가 설정의 맨 아래, Mac은 메뉴 막대의 ‘학원마스’에 ‘로그 보기’가 있습니다. 계정과 로그인 정보는 들어가지 않습니다.</li>
+          <li>추가 기능 일부는 gkms-local(GPL-3.0)을 수정해 만들었습니다. <a href="https://github.com/i0rph/gkms-ipa-patcher/tree/main/tools/extras" target="_blank" rel="noopener noreferrer">소스 보기</a></li>
         </ul>
       </div>
     </section>
@@ -282,15 +345,15 @@
   <div class="col">
     <p class="next" id="next" role="status"></p>
     <div class="bottom-row">
-      <button class="round" id="logbtn" type="button" aria-label="기록 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7H19M8.5 12H19M8.5 17H19M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></button>
+      <button class="round" id="logbtn" type="button" aria-label="로그 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7H19M8.5 12H19M8.5 17H19M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg><span aria-hidden="true">로그</span></button>
       <button class="btn primary" id="run" type="button" disabled>
-        <svg id="runicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h15.5L15 4M20 15.5H4.5L9 20"/></svg>
+        <svg id="runicon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13L18.5 12z"/></svg>
         <span class="spinner" id="runspin" aria-hidden="true" hidden></span>
         <span id="runlabel">패치하기</span>
       </button>
       <a class="btn primary" id="dl" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M6.5 10l5.5 5.5L17.5 10M4.5 20.5h15"/></svg>
-        IPA 다운로드
+        <span>IPA 다운로드</span>
       </a>
     </div>
   </div>
@@ -298,11 +361,11 @@
 
 <dialog id="logdlg" aria-labelledby="loghead">
   <div class="panel">
-    <h2 class="panel-head" id="loghead"><svg class="star-l" aria-hidden="true"><use href="#star"/></svg>기록<svg class="star-r" aria-hidden="true"><use href="#stars"/></svg></h2>
-    <div class="panel-body"><pre id="log" tabindex="0" role="region" aria-labelledby="loghead">아직 기록이 없습니다.</pre></div>
+    <h2 class="panel-head" id="loghead">패치 로그<svg class="burst" aria-hidden="true"><use href="#burst"/></svg></h2>
+    <div class="panel-body"><pre id="log" tabindex="0" role="region" aria-labelledby="loghead">아직 로그가 없습니다.</pre></div>
   </div>
   <form class="modal-buttons" method="dialog">
-    <button class="btn secondary" autofocus><svg aria-hidden="true"><use href="#cross"/></svg>닫기</button>
+    <button class="btn secondary" autofocus><svg aria-hidden="true"><use href="#cross"/></svg><span>닫기</span></button>
     <button class="btn primary" id="logcopy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><span id="logcopylabel">복사</span></button>
     <span class="sr-only" id="logcopied" role="status"></span>
   </form>
@@ -314,7 +377,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const logEl = $("log");
-let picked = null, busy = false, result = null, notice = null, pickSeq = 0;
+let picked = null, busy = false, result = null, notice = null, pickSeq = 0, check = ""; // check: 고른 파일을 확인하는 중이면 "run", 쓸 수 없으면 "fail"
 
 /** 작업 하나를 새 워커에서 실행한다. 끝나면 워커를 종료해 메모리를 돌려받는다. */
 function work(job, data = {}, onLog = () => {}) {
@@ -331,8 +394,8 @@ function work(job, data = {}, onLog = () => {}) {
   });
 }
 
-/** 오류의 첫 줄은 안내, 나머지는 기록에만 남길 상세 정보다. */
-const brief = err => err.message.split("\n")[0];
+/** 오류와 경고의 첫 줄은 안내, 나머지는 로그에만 남길 상세 정보다. */
+const brief = text => text.split("\n")[0];
 
 function say(id, msg = "", cls = "") {
   const el = $(id), name = `${id === "next" ? "next" : "status"} ${cls}`.trim();
@@ -341,24 +404,35 @@ function say(id, msg = "", cls = "") {
   el.className = name;
 }
 
+/** 이미 패치된 IPA에는 빠진 것만 넣고, 들어 있는 추가 기능은 이 페이지의 버전으로 맞춘다. */
+function patchedText({ version, hasFix, hasExtras }, extras) {
+  const now = `이미 한글패치가 적용된 ${version} 버전입니다. `;
+  if (hasExtras) return result ? `${version} 버전의 추가 기능을 최신 버전으로 바꿨습니다.` : now + "패치하면 추가 기능만 최신 버전으로 바뀝니다.";
+  if (hasFix && !extras) return now + (result ? "새로 넣은 것은 없습니다." : "그대로 설치하거나, ‘추가 기능 넣기’를 켜고 패치하세요.");
+  if (hasFix) return result ? `${version} 버전에 일부 추가 기능을 넣었습니다.` : now + "패치하면 일부 추가 기능이 들어갑니다.";
+  if (!extras) return result ? `${version} 버전을 서명 앱으로도 설치할 수 있게 바꿨습니다.` : now + "패치하면 서명 앱으로도 설치할 수 있습니다.";
+  return result ? `${version} 버전을 서명 앱으로도 설치할 수 있게 바꾸고, 일부 추가 기능을 넣었습니다.` : now + "패치하면 서명 앱으로도 설치할 수 있고, 일부 추가 기능이 들어갑니다.";
+}
+
 function refresh() {
-  $("fslopt").hidden = picked?.kind === "patched";
-  $("drop").classList.toggle("chosen", !!picked);
-  if (picked?.kind === "game") say("status", result ? `${picked.version} 버전에 한글패치(${result.localify})를 적용했습니다.` : `게임 ${picked.version} 버전입니다. 한글패치를 적용할 수 있습니다.`, "ok");
-  else if (picked) say("status", `이미 한글패치가 적용된 ${picked.version} 버전입니다. 서명 앱으로 설치할 때 필요한 수정만 ${result ? "넣었습니다" : "넣습니다"}.`, "ok");
-  $("run").disabled = !picked;
+  const extras = $("extras").checked, locked = !!picked?.hasExtras && !extras, ready = !!picked && !locked; // 이미 넣은 추가 기능은 뺄 수 없다
+  $("drop").classList.toggle("chosen", ready);
+  if (locked) say("status", "이 IPA에 이미 들어 있는 추가 기능은 뺄 수 없습니다.", "err");
+  else if (picked?.kind === "game") say("status", result ? `${picked.version} 버전에 한글패치(${result.localify})${result.extras ? "와 추가 기능을" : "를"} 적용했습니다.` : `게임 ${picked.version} 버전입니다. 한글패치를 적용할 수 있습니다.`, "ok");
+  else if (picked) say("status", patchedText(picked, extras), "ok");
+  $("run").disabled = !ready;
   $("run").setAttribute("aria-disabled", busy);
   $("run").hidden = !!result;
   $("dl").hidden = !result;
   $("runicon").toggleAttribute("hidden", busy);
   $("runspin").hidden = !busy;
   $("runlabel").textContent = busy ? "패치 중" : "패치하기";
-  $("file").disabled = $("fsl").disabled = busy;
+  $("file").disabled = $("extras").disabled = busy;
   // 버튼이 꺼져 있는 이유이기도 하다
-  say("next", ...(notice ?? [picked ? "" : "게임 IPA를 선택하세요."]));
+  say("next", ...(notice ?? [ready ? "" : locked ? "‘추가 기능 넣기’를 켜거나 원본 게임 IPA를 선택하세요." : check === "run" ? "" : check ? "다른 IPA를 선택하세요." : "게임 IPA를 선택하세요."]));
 }
 
-/** 고른 파일이나 설정이 바뀌면 앞서 만든 결과는 더 이상 맞지 않는다. */
+/** 고른 파일이 바뀌면 앞서 만든 결과는 더 이상 맞지 않는다. */
 function discardResult() {
   if (result) URL.revokeObjectURL(result.url);
   result = notice = null;
@@ -369,6 +443,7 @@ async function pick(f) {
   if (!f || busy) return;
   const seq = ++pickSeq;
   picked = null;
+  check = "run";
   discardResult();
   $("gname").textContent = f.name;
   $("fname").textContent = (f.size / 1048576).toFixed(1) + " MB";
@@ -378,11 +453,19 @@ async function pick(f) {
     const info = await work("inspect", { file: f });
     if (seq !== pickSeq) return;
     picked = { file: f, ...info };
+    check = "";
     refresh();
   } catch (err) {
-    if (seq === pickSeq) say("status", brief(err), "err");
+    if (seq !== pickSeq) return;
+    check = "fail";
+    logEl.textContent = "";
+    log(`${f.name}: ${err.message}`, "err");
+    refresh();
+    say("status", brief(err.message), "err");
   }
 }
+
+$("extras").addEventListener("change", discardResult);
 
 const drop = $("drop"), input = $("file");
 input.addEventListener("change", () => { const f = input.files[0]; input.value = ""; pick(f); });
@@ -391,8 +474,6 @@ for (const t of ["dragleave", "drop"]) drop.addEventListener(t, () => drop.class
 // 타일을 벗어나 놓아도 브라우저가 파일을 열며 페이지를 떠나지 않게 한다.
 addEventListener("dragover", e => e.preventDefault());
 addEventListener("drop", e => { e.preventDefault(); pick(e.dataTransfer.files[0]); });
-
-$("fsl").addEventListener("change", discardResult);
 
 addEventListener("pointerdown", () => { document.documentElement.dataset.pointer = ""; }, true);
 addEventListener("keydown", () => { delete document.documentElement.dataset.pointer; }, true);
@@ -416,13 +497,13 @@ $("logcopy").addEventListener("click", async () => {
     $("logcopylabel").textContent = $("logcopied").textContent = "복사됨";
   } catch {
     getSelection().selectAllChildren(logEl);
-    $("logcopied").textContent = "자동으로 복사하지 못했습니다. 선택된 기록을 직접 복사하세요.";
+    $("logcopied").textContent = "자동으로 복사하지 못했습니다. 선택된 로그를 직접 복사하세요.";
   }
 });
 
 $("run").addEventListener("click", async () => {
   if (!picked || busy) return;
-  const { file, kind } = picked, warnings = [];
+  const { file } = picked, extras = $("extras").checked, warnings = [];
   busy = true;
   notice = ["패치 준비 중…"];
   logEl.textContent = "";
@@ -431,19 +512,19 @@ $("run").addEventListener("click", async () => {
     const t0 = performance.now();
     const onLog = (msg, cls) => {
       log(msg, cls);
-      if (cls === "warn") warnings.push(msg);
+      if (cls === "warn") warnings.push(brief(msg));
       if (msg.endsWith("…")) { notice = [msg]; refresh(); }
     };
-    const { blob, version, localify } = await work("convert", { file, options: { fullScreenLive: kind === "game" && $("fsl").checked } }, onLog);
+    const { blob, version, localify } = await work("convert", { file, extras }, onLog);
     const name = `Gkmas-${version}-KO.ipa`;
-    result = { url: URL.createObjectURL(blob), localify };
+    result = { url: URL.createObjectURL(blob), localify, extras };
     $("dl").href = result.url;
     $("dl").download = name;
     notice = [`패치를 완료했습니다.\n${name} (${(blob.size / 1048576).toFixed(1)} MB)`, "ok"];
     const sec = (performance.now() - t0) / 1000;
     log(`완료 (${sec < 1 ? "1초 미만" : sec.toFixed(1) + "초"})`, "ok");
   } catch (err) {
-    notice = [`패치하지 못했습니다. ${brief(err)}`, "err"];
+    notice = [`패치하지 못했습니다. ${brief(err.message)}`, "err"];
     log("실패: " + err.message, "err");
   } finally {
     const focused = document.activeElement === $("run");
