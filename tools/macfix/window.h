@@ -137,3 +137,23 @@ static void orientFreeWindow(id window, UIWindowScene *scene, UIViewController *
     gShape = shape;
     tellUnity(vc, to);
 }
+
+static void tick(void);
+
+static const CFTimeInterval kWindowTime = 1, kShapeTime = 0.5; // 창을 기다리는 시간. 게임과 창의 방향이 끝내 다르면 더 일찍 그만둔다
+
+/// 보통 창이 게임이 바꾼 방향의 크기가 됐고, 게임도 그 크기(width, height)를 읽었는가. 보통 창이 아니면 기다릴 것이 없다.
+///
+/// 가로로 긴 창에서는 게임이 화면이 이미 돈 것으로 보고 바로 넘어가는데, 창을 그 방향에서 쓰던 크기로 바꾸는 일은 그 뒤에 일어난다.
+/// 그러면 라이브가 바뀌기 전 크기에 맞춰져 양옆에 검은 띠가 남는다.
+static BOOL windowReady(BOOL landscape, CGFloat width, CGFloat height, CFTimeInterval waited) {
+    id window = gWillOrient && waited < kWindowTime ? freeWindow() : nil;
+    if (!window || isFullScreen(window)) return YES;
+    if (landscape != gShape) {
+        // tick은 0.25초마다 확인한다. 당겨서 하되, 여기는 Unity가 프레임을 만드는 도중이라 끝난 뒤에 한다.
+        dispatch_async(dispatch_get_main_queue(), ^{ tick(); });
+        return waited >= kShapeTime;
+    }
+    CGSize size = [[[window valueForKey:@"contentView"] valueForKey:@"frame"] CGRectValue].size;
+    return size.height <= 0 || height <= 0 || fabs(width / height - size.width / size.height) < 0.01;
+}

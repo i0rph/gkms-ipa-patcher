@@ -8,6 +8,13 @@ static BOOL portraitOnly(void) { return gUpright; }
 static BOOL roomyNow(void) { return YES; }
 #pragma clang diagnostic ignored "-Wunused-function"
 static void logFrame(void) {} // log.h는 UIKit이 필요하다
+/// window.h의 것을 대신한다. Mac 창이 게임의 방향에 맞게 다 바뀔 때까지 아니라고 답한다.
+static BOOL gWindowTurned;
+static int gWindowAsked, gWindowSaw[3];
+static BOOL windowReady(BOOL landscape, CGFloat width, CGFloat height, __unused CFTimeInterval waited) {
+    gWindowAsked++; gWindowSaw[0] = landscape; gWindowSaw[1] = width; gWindowSaw[2] = height;
+    return gWindowTurned;
+}
 #include "../tools/macfix/tweaks.h"
 
 static uint32_t (*view)(uint64_t), (*camera)(uint64_t);
@@ -327,6 +334,34 @@ static BOOL margins(const char *what, float left, float right, BOOL detail, BOOL
     return NO;
 }
 
+static BOOL gTurned;
+static BOOL turnOriginalCheck(__unused void *self, __unused void *m) { return gTurned; }
+
+/// 화면 모양이 이미 맞아도(가로로 긴 Mac 창) 창 크기가 다 바뀐 뒤에야 돌았다고 답하고, 모양이 끝내 안 맞으면 15번째에 답한다.
+static BOOL waitForWindow(void) {
+    void *saved[2] = {gOriginal[kScreenWidth], gOriginal[kScreenHeight]};
+    gOriginal[kScreenWidth] = (void *)fakeWidth; gOriginal[kScreenHeight] = (void *)fakeHeight;
+    gOriginal[kTurnCheck] = (void *)turnOriginalCheck; gOriginal[kTurnType] = (void *)0;
+    gScreen[0] = 1347; gScreen[1] = 917;
+    BOOL ok = YES;
+    int type[2] = {3, 0}, count = 0; // 객체의 앞 8바이트를 읽으므로 두 칸을 둔다
+    gTurned = YES; gWindowTurned = NO;
+    if (!turnCheck(NULL, NULL) || gWindowAsked) { printf("waits for a window before any turn\n"); ok = NO; }
+    gTurner = type; gTurnerKind = *(void **)type;
+    for (int i = 0; i < 40; i++) count += turnCheck(NULL, NULL);
+    if (count || gWindowAsked != 40 || !gWindowSaw[0] || gWindowSaw[1] != 1347 || gWindowSaw[2] != 917) { printf("window: %d %d %d\n", count, gWindowAsked, gWindowSaw[1]); ok = NO; }
+    gWindowTurned = YES;
+    if (!turnCheck(NULL, NULL)) { printf("window turned\n"); ok = NO; }
+    for (int round = 0; round < 2; round++) { // 앞에서 센 횟수가 다음 번에 남지 않는다
+        gTurned = NO; count = 1;
+        while (!turnCheck(NULL, NULL) && count < 99) count++;
+        if (count != kTurnFrames) { printf("gave up after %d\n", count); ok = NO; }
+    }
+    gTurner = gTurnerKind = NULL;
+    gOriginal[kScreenWidth] = saved[0]; gOriginal[kScreenHeight] = saved[1];
+    return ok;
+}
+
 int main(__unused int argc, char **argv) {
     void *lib = dlopen(argv[1], RTLD_NOW);
     if (!lib) { printf("%s\n", dlerror()); return 1; }
@@ -343,6 +378,7 @@ int main(__unused int argc, char **argv) {
     if (camera(0) != 0x3fe38e3b || camera(1) != 0x40166666) { printf("not restored exactly\n"); return 1; }
     ok = wideScreen() && ok;
     ok = repeatedTurn() && ok;
+    ok = waitForWindow() && ok;
     ok = swingSpeed() && ok;
     ok = lateTurn() && ok;
     ok = margins("both sides", 6, 6, NO, YES) && ok;

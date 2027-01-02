@@ -190,7 +190,8 @@ const SETTINGS = Object.entries({
     [["badges"], toggle("카드 보유 상태 표시", "GKExtras.badges")],
   ],
   "프로듀스": [
-    [[9], toggle("SP 레슨 미리 보기", "GKMacFix.showSp")],
+    // 잠시 가려 둔다. 다시 넣을 때는 tools/macfix/tweaks.h의 gShowSp 줄도 되살린다.
+    // [[9], toggle("SP 레슨 미리 보기", "GKMacFix.showSp")],
     [["produceBgm"], toggle("배경 음악 선택", "GKExtras.produceBgm")],
   ],
   "한글패치 (재시작 후 적용)": [

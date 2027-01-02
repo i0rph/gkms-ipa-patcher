@@ -17,7 +17,7 @@ enum { kApplySetting, kSetResolution, kSetVolume, kSetSystem, kSetReflection, kS
 #define IS_FIELD(id) (((id) >= kStepScale && (id) <= kHandViewScale) || (id) == kSheetCanvas || (id) == kSheetArea || (id) == kFitterMode || (id) == kTurnType || (id) == kTurning || ((id) >= kActorRig && (id) <= kAutoCanvas) || ((id) >= kSimplePattern && (id) <= kTourPattern) || ((id) >= kStoryEngine && (id) <= kStoryRatio) || (id) == kWipePlayer || (id) == kExamPlayer || (id) == kPropTransform || (id) == kHeroRoot || (id) == kCardView || (id) == kCardPage || (id) == kContentLimit || ((id) >= kPaddingStart && (id) <= kPaddingTarget))
 #define FIELD(object, id, type) (*(type *)((char *)(object) + (uintptr_t)gOriginal[id]))
 
-static NSString *const kQualityKey = @"GKMacFix.quality", *const kAutoPhotoKey = @"GKMacFix.autoPhoto", *const kShowSpKey = @"GKMacFix.showSp", *const kFullLiveKey = @"GKMacFix.fullLive";
+static NSString *const kQualityKey = @"GKMacFix.quality", *const kAutoPhotoKey = @"GKMacFix.autoPhoto" /*, *const kShowSpKey = @"GKMacFix.showSp"*/, *const kFullLiveKey = @"GKMacFix.fullLive";
 static void *gOriginal[kTweakCount];
 static const uint32_t *gSites[kTweakCount]; // 게임 안의 원래 자리
 #define ORIGINAL(id, type, ...) ((type (*)(__VA_ARGS__, void *))gOriginal[id])
@@ -142,21 +142,25 @@ static void liveView(void *self, void *method) {
 
 static const int kTurnFrames = 15;
 
-/// 게임은 방향을 바꾼 뒤 화면을 검게 덮고, 화면 모양이 그 방향과 맞을 때까지 매 프레임 이 함수로 확인한다.
-/// 화면이 돌지 않는 곳(iPad, 펼친 Duo, Mac)에서는 끝나지 않으므로 잠시 기다린 뒤 맞다고 답한다.
-static BOOL turnCheck(void *self, void *method) {
-    static int waited;
-    static CFTimeInterval last;
-    CFTimeInterval now = CACurrentMediaTime();
-    if (now - last > 5) waited = 0; // 앞의 확인이 도중에 취소됐다
-    last = now;
-    if (!ORIGINAL(kTurnCheck, BOOL, void *)(self, method) && ++waited < kTurnFrames) return NO;
-    waited = 0;
-    return YES;
-}
-
 /// 게임이 지금 쓰는 방향을 적어 두는 객체. 방향을 바꿀 때마다 setOrientation이 알려 준다.
 static void *gTurner, *gTurnerKind;
+
+static BOOL landscapeGame(void);
+
+/// 게임은 방향을 바꾼 뒤 화면을 검게 덮고, 화면 모양이 그 방향과 맞을 때까지 매 프레임 이 함수로 확인한다.
+/// 화면이 돌지 않는 곳(iPad, 펼친 Duo, Mac)에서는 끝나지 않으므로 잠시 기다린 뒤 맞다고 답한다.
+/// Mac에서는 창 크기까지 다 바뀐 뒤에 답한다. 게임은 이 답을 받으면 바로 라이브 화면을 그때 크기로 만든다.
+static BOOL turnCheck(void *self, void *method) {
+    static int waited;
+    static CFTimeInterval began, last;
+    CFTimeInterval now = CACurrentMediaTime();
+    if (!last || now - last > 5) { waited = 0; began = now; } // 처음이거나, 앞의 확인이 도중에 취소됐다
+    last = now;
+    if (!ORIGINAL(kTurnCheck, BOOL, void *)(self, method) && ++waited < kTurnFrames) return NO;
+    if (gTurner && !windowReady(landscapeGame(), ((int (*)(void *))gOriginal[kScreenWidth])(NULL), ((int (*)(void *))gOriginal[kScreenHeight])(NULL), now - began)) return NO;
+    last = 0;
+    return YES;
+}
 
 /// 게임이 가로 화면을 쓰는 중인가(가로부터 시작, 가로 고정, 왼쪽 가로 고정).
 static BOOL landscapeGame(void) {
@@ -347,7 +351,7 @@ static void readTweaks(void) {
     gPhotoCount = number(kAutoPhotoKey);
     // 예전에는 켜고 끄는 설정이어서 1이 남아 있을 수 있다. 설정창에도 맞게 보이도록 저장값까지 바꾼다
     if (gPhotoCount == 1) [NSUserDefaults.standardUserDefaults setInteger:gPhotoCount = 30 forKey:kAutoPhotoKey];
-    gShowSp = [defaults boolForKey:kShowSpKey];
+    // gShowSp = [defaults boolForKey:kShowSpKey]; // 설정에서 가려 둔 동안에는 전에 켜 둔 값도 쓰지 않는다(js/tweaks.js)
     gFullLive = [defaults boolForKey:kFullLiveKey];
 }
 

@@ -143,10 +143,10 @@ test("설정 목록은 모두 게임 설정이 기본이고, 쓸 수 있는 기�
   const detail = ["renderScale", "volume", "reflection", "lod"];
   const patch = ["masterTrans", "patchUpdate", "patchURL", "textTest", "textExport"];
   assert.deepEqual(keys(), ["frameRate", "orientation", ...patch]);
-  assert.deepEqual(keys(all), ["frameRate", "quality", ...detail, "orientation", "fullLive", "autoPhoto", "showSp", ...patch]);
-  assert.deepEqual(keys(without(0)), ["frameRate", "orientation", "fullLive", "autoPhoto", "showSp", ...patch]);
-  assert.deepEqual(keys(without(65)), ["frameRate", "quality", ...detail, "orientation", "fullLive", "showSp", ...patch]);
-  assert.deepEqual(keys(without(22)), ["frameRate", "quality", ...detail, "orientation", "autoPhoto", "showSp", ...patch]);
+  assert.deepEqual(keys(all), ["frameRate", "quality", ...detail, "orientation", "fullLive", "autoPhoto", /* "showSp", */ ...patch]);
+  assert.deepEqual(keys(without(0)), ["frameRate", "orientation", "fullLive", "autoPhoto", /* "showSp", */ ...patch]);
+  assert.deepEqual(keys(without(65)), ["frameRate", "quality", ...detail, "orientation", "fullLive", /* "showSp", */ ...patch]);
+  assert.deepEqual(keys(without(22)), ["frameRate", "quality", ...detail, "orientation", "autoPhoto", /* "showSp", */ ...patch]);
 
   // 빈 묶음과 설명은 넣지 않는다
   for (const hooked of [new Set(), all, without(9)]) list(hooked).forEach((s, i, l) => {
