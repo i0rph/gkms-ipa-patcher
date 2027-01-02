@@ -1,4 +1,5 @@
 // 페이지에 들어 있는 Localify 패치 파일(localify/pack.zip)을 읽는다. 이 파일은 tools/make-pack.mjs로 만든다.
+import { GuidedError } from "./errors.js";
 import { parseZip, readEntry } from "./zip.js";
 
 export const PACK_FILES = ["plugin.bin", "adapter.bin", "il2cpp.bin", "il2cpp_map.json", "translation-seed.zip"];
@@ -21,7 +22,7 @@ export async function loadPack() {
     if (!res.ok) throw new Error(res.status);
     blob = await res.blob();
   } catch {
-    throw new Error("한글패치 파일을 받지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.");
+    throw new GuidedError("한글패치 파일을 받지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.");
   }
   return readPack(blob);
 }

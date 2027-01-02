@@ -1,7 +1,7 @@
 // 후킹 대상이 될 함수들. 첫 명령이 서로 다른 재배치 규칙을 타도록 골랐다.
 .section __TEXT,__text,regular,pure_instructions
 .p2align 2
-.globl _far_adrp, _far_cmp, _far_cbz, _far_adr, _near_stp, _near_adrp, _near_adr, _near_cbz, _near_tbnz, _near_b, _near_pac, _aspect
+.globl _far_adrp, _far_cmp, _far_cbz, _far_adr, _near_stp, _near_adrp, _near_adr, _near_cbz, _near_tbnz, _near_b, _near_pac, _aspect, _aspect_camera, _screen, _screen_width, _screen_height, _tweak_near, _tweak_short, _caller, _caller_twice, _caller_jump
 
 // __LINKEDIT까지 128MB가 넘어 12바이트(3명령)를 덮어쓰는 함수들
 _far_adrp:
@@ -84,6 +84,40 @@ _near_pac:
   add x0, x0, #51
   autiasp
   ret
+_tweak_near:
+  cbz x0, 1f
+  add x0, x0, #61
+  ret
+1: mov x0, #62
+  ret
+// 다른 함수를 부르는 한 곳만 바꿀 수 있어야 한다
+_caller:
+  stp x20, x30, [sp, #-0x10]!
+  mov x20, x0
+  mov x0, #7
+  bl _tweak_near
+  mov x8, x0
+  add x0, x8, x20
+  ldp x20, x30, [sp], #0x10
+  ret
+// 부르는 곳이 둘이거나, 바로 뒤로 뛰어드는 분기가 있으면 바꾸지 않는다
+_caller_twice:
+  stp x20, x30, [sp, #-0x10]!
+  bl _tweak_near
+  bl _tweak_near
+  ldp x20, x30, [sp], #0x10
+  ret
+_caller_jump:
+  stp x20, x30, [sp, #-0x10]!
+  cbz x0, 1f
+  mov x0, #7
+  bl _tweak_near
+1: add x0, x0, #1
+  ldp x20, x30, [sp], #0x10
+  ret
+// 명령이 하나뿐이고 바로 돌아가는 함수라 후킹할 수 없다
+_tweak_short:
+  ret
 _aspect:
   cbz x0, 1f
   movz w3, #0x6666
@@ -94,9 +128,28 @@ _aspect:
   movk w8, #0x3fe3, lsl #16
   mov w0, w8
   ret
+// 게임의 SetVLCameraAspectRatio처럼 둘 중 하나를 고른다
+_aspect_camera:
+  cmp w0, #0
+  movz w8, #0x6666
+  movk w8, #0x4016, lsl #16
+  movz w9, #0x8e3b
+  movk w9, #0x3fe3, lsl #16
+  csel w0, w9, w8, eq
+  ret
+_screen_width:
+  adrp x8, _screen@PAGE
+  ldr w0, [x8, _screen@PAGEOFF]
+  ret
+_screen_height:
+  adrp x8, _screen@PAGE
+  add x8, x8, _screen@PAGEOFF
+  ldr w0, [x8, #4]
+  ret
 
 .section __DATA,__data
 .p2align 3
 _value: .quad 9000
 _pointer: .quad _value
+_screen: .long 0, 0
 .subsections_via_symbols

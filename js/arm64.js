@@ -12,7 +12,7 @@ export function adrp(rd, pc, dest) {
 export const addImm = (rd, rn, imm) => (0x91000000 | ((imm & 0xfff) << 10) | (rn << 5) | rd) >>> 0;
 /** LDR Wt, [Xn, #imm] (imm은 4의 배수) */
 export const ldrW = (rt, rn, imm) => (0xb9400000 | (((imm & 0xfff) >> 2) << 10) | (rn << 5) | rt) >>> 0;
-export const BR_X17 = 0xd61f0220, NOP = 0xd503201f;
+export const BR_X17 = 0xd61f0220, BLR_X17 = 0xd63f0220, NOP = 0xd503201f;
 
 /** pc에서 dest로 가는 점프. 가까우면 B 하나, 멀면 X17을 거치는 세 명령. */
 export function jump(pc, dest) {
@@ -24,6 +24,15 @@ export function jump(pc, dest) {
 }
 
 const signed = (n, bits) => (n << (32 - bits)) >> (32 - bits);
+
+/** pc에 있는 분기 명령이 가리키는 주소. 분기가 아니거나 레지스터로 가는 분기면 null. */
+export function branchTarget(insn, pc) {
+  if ((insn & 0x7c000000) === 0x14000000) return pc + signed(insn & 0x3ffffff, 26) * 4; // B / BL
+  if ((insn & 0xff000000) >>> 0 === 0x54000000 || (insn & 0x7e000000) === 0x34000000) return pc + signed((insn >>> 5) & 0x7ffff, 19) * 4; // B.cond / CBZ
+  if ((insn & 0x7e000000) === 0x36000000) return pc + signed((insn >>> 5) & 0x3fff, 14) * 4; // TBZ
+  return null;
+}
+
 const HINTS = new Set([NOP, 0xd503233f /* paciasp */, 0xd503237f /* pacibsp */, 0xd503245f /* bti c */]);
 
 /** pc에 있던 명령을 newPc로 옮겼을 때 같은 뜻이 되는 명령들. 옮길 수 없으면 예외. */

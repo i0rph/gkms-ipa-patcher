@@ -5,7 +5,7 @@ export const LC = {
   SYMTAB: 0x2, DYSYMTAB: 0xb, LOAD_DYLIB: 0xc, LOAD_WEAK_DYLIB: 0x80000018, SEGMENT_64: 0x19,
   CODE_SIGNATURE: 0x1d, SEGMENT_SPLIT_INFO: 0x1e, DYLD_INFO: 0x22, DYLD_INFO_ONLY: 0x80000022,
   FUNCTION_STARTS: 0x26, DATA_IN_CODE: 0x29, DYLIB_CODE_SIGN_DRS: 0x2b, ENCRYPTION_INFO_64: 0x2c,
-  LINKER_OPTIMIZATION_HINT: 0x2e, DYLD_EXPORTS_TRIE: 0x80000033, DYLD_CHAINED_FIXUPS: 0x80000034,
+  LINKER_OPTIMIZATION_HINT: 0x2e, BUILD_VERSION: 0x32, DYLD_EXPORTS_TRIE: 0x80000033, DYLD_CHAINED_FIXUPS: 0x80000034,
 };
 export const PAGE = 0x4000;
 export const alignUp = (n, a) => Math.ceil(n / a) * a;
@@ -112,7 +112,7 @@ export class MachO {
         if (so && so < first) first = so;
       }
     const total = list.reduce((s, c) => s + c.length, 0);
-    if (32 + total > first) throw new Error("실행파일 헤더에 여유 공간이 없습니다.");
+    if (32 + total > first) throw new Error("실행 파일 헤더에 여유 공간이 없습니다.");
     this.u8.fill(0, 32, Math.max(32 + this.v.getUint32(20, true), 32 + total));
     let off = 32;
     for (const c of list) { this.u8.set(c, off); off += c.length; }
@@ -159,6 +159,14 @@ export class MachO {
     const at = cmds.findIndex(c => (c.cmd === LC.LOAD_DYLIB || c.cmd === LC.LOAD_WEAK_DYLIB) && before(this.dylibName(c)));
     list.splice(at < 0 ? list.length : at, 0, lc);
     this.replaceCommands(list);
+    return true;
+  }
+
+  /** 빌드에 쓴 SDK 버전 표시를 올린다. iOS는 이 값을 보고 앱에 새 화면 동작을 적용할지 정한다. 이미 같거나 높으면 false. */
+  raiseSdk(major, minor) {
+    const c = this.commands().find(c => c.cmd === LC.BUILD_VERSION), want = (major << 16) | (minor << 8);
+    if (!c || this.v.getUint32(c.off + 16, true) >= want) return false;
+    this.v.setUint32(c.off + 16, want, true);
     return true;
   }
 

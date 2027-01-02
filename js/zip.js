@@ -1,5 +1,8 @@
 // IPA(ZIP) 읽기·쓰기. 바꾸지 않는 항목은 압축된 바이트를 그대로 이어 붙인다.
+import { GuidedError } from "./errors.js";
+
 const enc = new TextEncoder(), dec = new TextDecoder();
+const DAMAGED = "IPA가 손상되었습니다. 다시 다운로드해 선택하세요.\n"; // 둘째 줄부터는 로그에만 남는다
 
 const CRC_TABLES = (() => {
   const t = Array.from({ length: 8 }, () => new Uint32Array(256));
@@ -35,7 +38,7 @@ export async function parseZip(file) {
   const tv = new DataView(tail.buffer);
   let eocd = -1;
   for (let i = tail.length - 22; i >= 0; i--) if (tv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-  if (eocd < 0) throw new Error("IPA 파일이 아닙니다. 확장자가 .ipa인 파일을 선택하세요.");
+  if (eocd < 0) throw new GuidedError("IPA를 읽을 수 없습니다. 파일이 손상되었거나 IPA가 아닙니다. IPA를 다시 다운로드해 선택하세요.");
   const count = tv.getUint16(eocd + 10, true);
   const cdSize = tv.getUint32(eocd + 12, true);
   const cdOff = tv.getUint32(eocd + 16, true);
@@ -46,7 +49,7 @@ export async function parseZip(file) {
   const entries = [];
   let p = 0;
   for (let i = 0; i < count; i++) {
-    if (p + 46 > cd.length || v.getUint32(p, true) !== 0x02014b50) throw new Error("중앙 디렉터리가 손상되었습니다.");
+    if (p + 46 > cd.length || v.getUint32(p, true) !== 0x02014b50) throw new GuidedError(DAMAGED + "중앙 디렉터리 손상");
     const nameLen = v.getUint16(p + 28, true), extraLen = v.getUint16(p + 30, true), commLen = v.getUint16(p + 32, true);
     const e = {
       flags: v.getUint16(p + 8, true), method: v.getUint16(p + 10, true),
@@ -57,7 +60,7 @@ export async function parseZip(file) {
       raw: cd.slice(p, p + 46 + nameLen + extraLen + commLen),
     };
     if (e.csize === 0xffffffff || e.usize === 0xffffffff || e.offset === 0xffffffff) throw new Error("ZIP64 항목은 지원하지 않습니다.");
-    if (e.flags & 1) throw new Error("암호가 걸린 ZIP은 지원하지 않습니다.");
+    if (e.flags & 1) throw new GuidedError("암호가 걸린 파일은 사용할 수 없습니다. 암호가 없는 IPA를 선택하세요.");
     entries.push(e);
     p += 46 + nameLen + extraLen + commLen;
   }
@@ -69,14 +72,17 @@ export async function parseZip(file) {
 async function entryStream(file, e) {
   const h = await bytesOf(file.slice(e.offset, e.offset + 30));
   const hv = new DataView(h.buffer);
-  if (h.length < 30 || hv.getUint32(0, true) !== 0x04034b50) throw new Error("로컬 헤더 손상: " + e.name);
+  if (h.length < 30 || hv.getUint32(0, true) !== 0x04034b50) throw new GuidedError(DAMAGED + "로컬 헤더 손상: " + e.name);
   const start = e.offset + 30 + hv.getUint16(26, true) + hv.getUint16(28, true);
   const body = file.slice(start, start + e.csize).stream();
   if (e.method === 0) return body;
   if (e.method !== 8) throw new Error("지원하지 않는 압축 방식: " + e.name);
-  if (typeof DecompressionStream === "undefined") throw new Error("이 브라우저는 압축 해제를 지원하지 않습니다. 최신 Safari/Chrome을 사용하세요.");
+  if (typeof DecompressionStream === "undefined") throw new GuidedError("이 브라우저에서는 IPA의 압축을 풀 수 없습니다. 최신 Safari나 Chrome을 사용하세요.");
   return body.pipeThrough(new DecompressionStream("deflate-raw"));
 }
+
+/** gzip으로 줄여 둔 바이트를 푼다. */
+export const gunzip = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
 
 /** 항목 전체를 읽는다. 결과 버퍼를 미리 한 번만 잡아 큰 파일도 사본 없이 푼다. */
 export async function readEntry(file, e) {
@@ -86,11 +92,11 @@ export async function readEntry(file, e) {
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
-    if (pos + value.length > out.length) throw new Error("압축 해제 크기가 맞지 않습니다: " + e.name);
+    if (pos + value.length > out.length) throw new GuidedError(DAMAGED + "압축 해제 크기 불일치: " + e.name);
     out.set(value, pos);
     pos += value.length;
   }
-  if (pos !== out.length || crc32(out) !== e.crc) throw new Error("IPA가 손상되었습니다. 파일을 다시 받아 시도하세요.\nCRC 불일치: " + e.name);
+  if (pos !== out.length || crc32(out) !== e.crc) throw new GuidedError(DAMAGED + "CRC 불일치: " + e.name);
   return out;
 }
 
@@ -158,7 +164,7 @@ export class ZipBuilder {
     let body = null, method = 0;
     if (compress && usize && typeof CompressionStream !== "undefined") {
       const z = await new Response(slices(chunks).pipeThrough(new CompressionStream("deflate-raw"))).blob().catch(() => {
-        throw new Error("브라우저의 메모리나 저장 공간이 부족합니다. 다른 탭을 닫고 새로고침한 뒤 다시 시도하세요.");
+        throw new GuidedError("브라우저의 메모리나 저장 공간이 부족합니다. 다른 탭을 닫고 새로고침한 뒤 다시 시도하세요.");
       });
       if (z.size < usize) { body = z; method = 8; }
     }
